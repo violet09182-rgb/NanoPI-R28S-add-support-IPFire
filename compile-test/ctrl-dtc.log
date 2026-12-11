@@ -1,0 +1,1 @@
+arch/arm64/boot/dts/rockchip/rk3528.dtsi:279.6-1175.4: Warning (unit_address_vs_reg): /soc: node has a reg or ranges property, but no unit name
