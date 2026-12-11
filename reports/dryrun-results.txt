@@ -1,0 +1,133 @@
+=== DRY-RUN: последовательность патчей на Linux 6.18.67 ===
+Дата: 2026-12-08T20:13Z  Дерево: linux-6.18.67 (tarball sha256 5101aecb...)
+--- 263fac6b09b4: [PATCH] arm64: dts: rockchip: Add PCIe Gen2x1 controller for RK3528
+Checking patch arch/arm64/boot/dts/rockchip/rk3528.dtsi...
+DRY-RUN: OK
+--- 5f3ae9b12a6c: [PATCH] arm64: dts: rockchip: Add USB nodes for RK3528
+Checking patch arch/arm64/boot/dts/rockchip/rk3528.dtsi...
+error: while searching for:
+			};
+		};
+
+		gic: interrupt-controller@fed01000 {
+			compatible = "arm,gic-400";
+			reg = <0x0 0xfed01000 0 0x1000>,
+
+error: patch failed: arch/arm64/boot/dts/rockchip/rk3528.dtsi:336
+error: arch/arm64/boot/dts/rockchip/rk3528.dtsi: patch does not apply
+DRY-RUN: CONFLICT/FAIL
+--- bdcf29a379af: [PATCH] dt-bindings: arm: rockchip: Add FriendlyElec NanoPi R28S
+Checking patch Documentation/devicetree/bindings/arm/rockchip.yaml...
+Hunk #1 succeeded at 294 (offset -58 lines).
+error: while searching for:
+          - const: friendlyarm,nanopi-r76s
+          - const: rockchip,rk3576
+
+      - description: FriendlyElec NanoPi Zero2
+        items:
+          - const: friendlyarm,nanopi-zero2
+          - const: rockchip,rk3528
+
+      - description: FriendlyElec NanoPC T6 series boards
+        items:
+          - enum:
+
+error: patch failed: Documentation/devicetree/bindings/arm/rockchip.yaml:393
+error: Documentation/devicetree/bindings/arm/rockchip.yaml: patch does not apply
+DRY-RUN: CONFLICT/FAIL
+--- fdb087806e80: [PATCH] arm64: dts: rockchip: Split out the common NanoPi RK3528
+Checking patch arch/arm64/boot/dts/rockchip/rk3528-nanopi-zero2.dts...
+error: while searching for:
+	};
+};
+
+&pwm1 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pwm1m0_pins>;
+	status = "okay";
+};
+
+&pwm2 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pwm2m0_pins>;
+	status = "okay";
+};
+
+&saradc {
+	vref-supply = <&vcc_1v8>;
+	status = "okay";
+};
+
+&sdhci {
+	bus-width = <8>;
+	cap-mmc-highspeed;
+	mmc-hs200-1_8v;
+	no-sd;
+	no-sdio;
+	non-removable;
+	vmmc-supply = <&vcc_3v3>;
+	vqmmc-supply = <&vcc_1v8>;
+	status = "okay";
+};
+
+&sdmmc {
+	bus-width = <4>;
+	cap-mmc-highspeed;
+	cap-sd-highspeed;
+	disable-wp;
+	sd-uhs-sdr104;
+	vmmc-supply = <&vcc3v3_sd>;
+	vqmmc-supply = <&vccio_sd>;
+	status = "okay";
+};
+
+&uart0 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart0m0_xfer>;
+	status = "okay";
+};
+
+&usb_host0_ehci {
+	status = "okay";
+};
+
+error: patch failed: arch/arm64/boot/dts/rockchip/rk3528-nanopi-zero2.dts:293
+error: arch/arm64/boot/dts/rockchip/rk3528-nanopi-zero2.dts: patch does not apply
+Checking patch arch/arm64/boot/dts/rockchip/rk3528-nanopi.dtsi...
+DRY-RUN: CONFLICT/FAIL
+--- c1e23f3425c4: [PATCH] arm64: dts: rockchip: Add devicetree for the FriendlyElec
+Checking patch arch/arm64/boot/dts/rockchip/Makefile...
+error: while searching for:
+dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399pro-rock-pi-n10.dtb
+dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3528-armsom-sige1.dtb
+dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3528-hinlink-h28k.dtb
+dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3528-nanopi-zero2.dtb
+dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3528-radxa-e20c.dtb
+dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3528-rock-2a.dtb
+
+error: patch failed: arch/arm64/boot/dts/rockchip/Makefile:95
+error: arch/arm64/boot/dts/rockchip/Makefile: patch does not apply
+Checking patch arch/arm64/boot/dts/rockchip/rk3528-nanopi-r28s.dts...
+DRY-RUN: CONFLICT/FAIL
+--- be29cd958f53: [PATCH] phy: rockchip: inno-usb2: Simplify rockchip,usbgrf handling
+Checking patch drivers/phy/rockchip/phy-rockchip-inno-usb2.c...
+DRY-RUN: OK
+--- 2775541de058: [PATCH] phy: rockchip: inno-usb2: Add clkout_ctl_phy support
+Checking patch drivers/phy/rockchip/phy-rockchip-inno-usb2.c...
+error: while searching for:
+ * struct rockchip_usb2phy - usb2.0 phy driver data.
+ * @dev: pointer to device.
+ * @grf: General Register Files regmap.
+ * @clks: array of phy input clocks.
+ * @clk480m: clock struct of phy output clk.
+ * @clk480m_hw: clock struct of phy output clk management.
+
+error: patch failed: drivers/phy/rockchip/phy-rockchip-inno-usb2.c:228
+error: drivers/phy/rockchip/phy-rockchip-inno-usb2.c: patch does not apply
+DRY-RUN: CONFLICT/FAIL
+--- 864b3617df82: [PATCH] phy: rockchip: inno-usb2: Add support for RK3528
+Checking patch drivers/phy/rockchip/phy-rockchip-inno-usb2.c...
+Hunk #1 succeeded at 1514 (offset 3 lines).
+Hunk #2 succeeded at 1959 (offset 3 lines).
+Hunk #3 succeeded at 2377 (offset 3 lines).
+DRY-RUN: OK

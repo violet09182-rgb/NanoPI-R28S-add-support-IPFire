@@ -1,0 +1,17 @@
+patching file Documentation/devicetree/bindings/arm/rockchip.yaml
+Hunk #1 succeeded at 294 (offset -58 lines).
+Hunk #2 succeeded at 337 with fuzz 2 (offset -63 lines).
+W) (/i/NanoPI/work/upstream-patches/openwrt-kernel/039-2-clkout-ctl.patch) ===
+RESULT: OK
+=== APPLY: 039-3 phy rk3528 (OW) (/i/NanoPI/work/upstream-patches/openwrt-kernel/039-3-rk3528-phy.patch) ===
+RESULT: OK
+=== APPLY: PCIe node RK3528 (upstream 263fac6b09b4) (/i/NanoPI/work/upstream-patches/263fac6b09b4.patch) ===
+RESULT: OK
+=== APPLY: 073-1 USB nodes DTS (OW) (/i/NanoPI/work/upstream-patches/openwrt-kernel/073-1-usb-nodes.patch) ===
+RESULT: OK
+=== APPLY: 078-1 split nanopi (OW) ===
+RESULT: OK
+=== APPLY: 078-2 r28s dts (OW) ===
+RESULT: OK
+=== APPLY: bdcf29a379af bindings (upstream) ===
+RESULT: OK
